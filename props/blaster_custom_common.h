@@ -125,6 +125,16 @@ public:
       }
     }
 
+    if (trigger_held_ && mode_ == CUSTOM_OVERLOAD &&
+        !overload_ready_announced_ &&
+        static_cast<int32_t>(now - overload_ready_at_) >= 0 &&
+        now - trigger_started_ >=
+            static_cast<uint32_t>(config_.overload_charge_ms)) {
+      // EFFECT_FULL is the stock ready/full sound slot.
+      SaberBase::DoEffect(EFFECT_FULL, 0);
+      overload_ready_announced_ = true;
+    }
+
     if (burst_remaining_ > 0 &&
         static_cast<int32_t>(now - burst_next_time_) >= 0) {
       if (FireOne(false, -1)) {
@@ -240,6 +250,7 @@ protected:
   uint32_t overload_ready_at_ = 0;
   uint32_t burst_next_time_ = 0;
   int burst_remaining_ = 0;
+  bool overload_ready_announced_ = false;
 
   bool ModeEnabled(CustomMode m) const {
     switch (m) {
@@ -299,6 +310,7 @@ protected:
     trigger_held_ = true;
     trigger_started_ = millis();
     burst_remaining_ = 0;
+    overload_ready_announced_ = false;
 
     switch (mode_) {
       case CUSTOM_SINGLE:
@@ -356,6 +368,7 @@ protected:
       } else {
         SaberBase::DoEffect(EFFECT_EMPTY, 0);
       }
+      overload_ready_announced_ = false;
     }
   }
 };
