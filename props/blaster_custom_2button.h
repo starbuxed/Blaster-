@@ -1,6 +1,6 @@
 // Two-button custom blaster prop.
-// Fire = trigger; Mode = mode/preset; clash = reload.
-// Jam recovery is available by double-clicking Mode while jammed.
+// Fire = trigger; Mode = mode/preset; hold Mode = reload.
+// Clash clears a jam, matching the stock blaster prop behavior.
 
 #ifndef PROPS_BLASTER_CUSTOM_2BUTTON_H
 #define PROPS_BLASTER_CUSTOM_2BUTTON_H
@@ -15,8 +15,8 @@ public:
   const char* name() override { return "BlasterCustom2Button"; }
 
   void Clash(bool stab, float strength) override {
-    // Requested two-button behavior: clash reloads instead of unjamming.
-    Reload();
+    // Clash is reserved for clearing a jam, not reloading.
+    ClearJam();
   }
 };
 
