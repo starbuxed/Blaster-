@@ -14,7 +14,7 @@
 - Hold: change preset (subject to final prop implementation).
 
 ## Reload button
-- Click: reload magazine.
+- Click: reload magazine (only when not jammed).
 - Hold: clear a jam.
 
 ## Clash
