@@ -15,7 +15,7 @@
 
 ## Reload button
 - Click: reload magazine (only when not jammed).
-- Hold: clear a jam.
+- Hold: clear a jam. The short press is ignored while jammed so the hold can be recognized.
 
 ## Clash
 - Clears a jam.
