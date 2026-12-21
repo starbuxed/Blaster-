@@ -40,7 +40,7 @@ Place `blaster.ini` in the SD-card root. The custom prop reads it with ProffieOS
 
 - Primary target: Proffieboard V2.2.
 - Charge and overload change fictional sound/visual effects only; they do not increase electrical output.
-- Overload currently uses the stock `range.wav` effect slot.
+- Overload uses the stock `range.wav` effect slot when fired and the `full.wav` effect slot for its fully-charged ready cue.
 - Clip detection requires a correctly wired clip-detect input.
 - Two-button layout: hold Mode to reload; clash clears a jam.
 - Three-button layout: dedicated Reload button; clash clears a jam.
