@@ -1,53 +1,49 @@
 # Custom Proffie Blaster
 
-Standalone custom blaster-prop development for Proffieboard V2.2, targeting ProffieOS 8.10.
+Custom blaster-prop development for Proffieboard V2.2, using the upstream ProffieOS blaster-prop API as the implementation target.
 
-## Planned features
+## Included prop drafts
 
-- Single shot (semi-auto)
-- Full auto
-- Charge shot
-- Recharge shot
-- Burst fire
-- Overload mode
-- Ammunition tracking, magazine reload, clip-in/clip-out effects
-- Optional random jam system
-- SD-card configuration via `blaster.ini`
-- Two-button and three-button control layouts
+- `props/blaster_custom_common.h` — shared logic and SD-card config loader.
+- `props/blaster_custom_2button.h` — Fire + Mode buttons; clash reloads.
+- `props/blaster_custom_3button.h` — Fire + Mode + dedicated Reload; clash unjams.
+- `blaster.ini` — settings file intended for the SD-card root.
 
-## Repository status
+## Planned firing modes
 
-**Starter/specification files only. This is not yet a flash-ready ProffieOS prop.**
+1. Single shot
+2. Full auto
+3. Charge shot
+4. Recharge shot
+5. Burst fire
+6. Overload
 
-The configuration file is a proposed schema. A matching parser and prop implementation still need to be written and tested against the exact ProffieOS 8.10 source. Do not flash this starter as firmware.
+Shared systems include ammo tracking, reload, clip-in/clip-out effects, and optional random jams.
 
-## Hardware target
+## Integration
 
-- Primary board: Proffieboard V2.2
-- Firmware target: ProffieOS 8.10
-- Both two-button and three-button layouts are planned.
-- Shared firing logic is preferred, with separate button-layout prop files.
+Copy the three headers into the ProffieOS `props/` directory. In the ProffieOS config, include exactly one layout:
 
-## SD card
+```cpp
+// Two-button
+#include "props/blaster_custom_2button.h"
 
-The intended configuration location is the SD card root:
-
-```
-SD CARD/
-├── blaster.ini
-├── font1/
-├── font2/
-└── ...
+// OR three-button
+#include "props/blaster_custom_3button.h"
 ```
 
-The custom prop must explicitly load this file. ProffieOS does not automatically interpret these custom settings.
+Do not include both variants in the same config.
 
-## Important behavior notes
+Place `blaster.ini` in the SD-card root. The custom prop reads it with ProffieOS's `ReadINIFromRootDir("blaster")` API. The file uses flat key/value entries, not INI section headers.
 
-- Charge shot changes fictional sound/visual intensity, not physical electrical output.
-- Overload requires reaching a full-charge threshold before firing, then applies a cooldown.
-- Two-button layout uses clash as reload. This may require suppressing or reassigning ordinary clash behavior.
-- Magazine detection requires a clip-detect input and appropriate wiring.
-- Invalid or missing config values must fall back to safe defaults.
+## Hardware and safety notes
 
-See the files in this repository for detailed mode and button specifications.
+- Primary target: Proffieboard V2.2.
+- Charge and overload change fictional sound/visual effects only; they do not increase electrical output.
+- Overload currently uses the stock `range.wav` effect slot.
+- Clip detection requires a correctly wired clip-detect input.
+- Two-button clash-as-reload means normal clash behavior is repurposed; double-click Mode clears a jam when jammed.
+
+## Validation status
+
+**These are first implementation drafts, not compile-verified firmware.** They have been committed to the repository but have not been compiled against your exact ProffieOS installation or tested on a Proffieboard. Compile and bench-test both variants before flashing. See [implementation status](docs/implementation-status.md).
