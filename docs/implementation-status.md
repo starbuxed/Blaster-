@@ -1,29 +1,36 @@
 # Implementation status
 
-## Current state
+## Added first prop implementation draft
 
-This repository currently contains design/specification and configuration starter files only.
+- `props/blaster_custom_common.h`: shared firing-mode, ammunition, reload, jam, and SD-card configuration logic.
+- `props/blaster_custom_2button.h`: two-button variant; clash reloads, double-click Mode clears a jam when jammed.
+- `props/blaster_custom_3button.h`: three-button variant; dedicated Reload button and clash-to-unjam behavior.
+- `blaster.ini`: flat key/value settings file intended for the SD-card root.
 
-Not implemented yet:
-- ProffieOS prop header(s)
-- Shared firing/mode logic
-- SD-card INI parser/loader
-- Two-button and three-button event handlers
-- Build configuration and compile validation
-- Hardware testing on Proffieboard V2.2
+## Target and validation
 
-## Compatibility assumptions
-- Primary target: Proffieboard V2.2
-- Firmware target: ProffieOS 8.10
-- These assumptions must be checked against the exact ProffieOS checkout before implementation.
+- Intended hardware: Proffieboard V2.2.
+- Intended firmware API: upstream ProffieOS blaster prop API.
+- **Not yet compiled or hardware-tested.** This is a first implementation draft, not a verified flash-ready release.
+- Charge mode selects a blast sound variation when available.
+- Overload uses the stock `range.wav` effect slot.
+- Charge and overload affect fictional sound/effects only, not electrical output.
 
-## Before firmware can be considered ready
-1. Implement the configuration parser using ProffieOS-supported SD-card APIs.
-2. Validate config values and supply defaults for missing/invalid values.
-3. Implement state transitions for all six firing modes.
-4. Reconcile clash-as-reload in the two-button layout with clash and jam recovery.
-5. Confirm the physical clip-detect wiring.
-6. Compile both variants against the target ProffieOS source.
-7. Test on the board before relying on it.
+## Integration notes
 
-Do not treat this repository's initial files as flash-ready firmware.
+Copy the three headers into the ProffieOS `props/` directory. Select exactly one layout header in the ProffieOS config:
+
+- Two buttons: `#include "props/blaster_custom_2button.h"`
+- Three buttons: `#include "props/blaster_custom_3button.h"`
+
+Place `blaster.ini` in the SD-card root. The custom prop loads it using ProffieOS's `ReadINIFromRootDir("blaster")` support. The file uses flat key/value entries because the ProffieOS ConfigFile parser does not use INI section headers.
+
+## Required validation before flashing
+
+1. Compile both prop variants against the exact ProffieOS version installed by the user.
+2. Confirm the exact button event mapping and physical clip-detect wiring.
+3. Test SD-card loading, missing files, and invalid settings.
+4. Verify ammo-counter display integration.
+5. Verify burst timing, full-auto timing, and jam behavior on hardware.
+
+Do not treat this first draft as compile-verified firmware.
