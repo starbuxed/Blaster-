@@ -16,9 +16,10 @@
 ## Reload button
 - Click: reload magazine.
 
+## Clash
+- Clears a jam.
+- It does not reload.
+
 ## Magazine detection
 - Clip removed: clip-out effect and optional firing lockout.
 - Clip inserted: clip-in effect and magazine/reload behavior as configured.
-
-## Jam recovery
-Must remain separate from the reload button action; final gesture needs to be selected during implementation.
