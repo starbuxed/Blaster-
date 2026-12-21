@@ -11,15 +11,13 @@
 
 ## Mode button
 - Click: advance to the next enabled firing mode.
-- Hold: change preset (subject to final prop implementation).
+- Hold: reload magazine (stock Blaster medium-hold reload behavior).
+- Long hold / preset gestures: retain the stock preset navigation behavior where not used by reload.
 
 ## Clash
-- Reload magazine (requested two-button behavior).
-- Because clash is used for reload, normal clash behavior may need to be disabled or assigned elsewhere.
+- Clears a jam.
+- It does not reload.
 
 ## Magazine detection
 - Clip removed: clip-out effect and optional firing lockout.
 - Clip inserted: clip-in effect and magazine/reload behavior as configured.
-
-## Jam recovery
-Must remain separate from clash/reload. The gesture needs to be selected during implementation after confirming the physical button hardware.
