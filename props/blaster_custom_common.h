@@ -136,7 +136,7 @@ public:
     }
   }
 
-  int GetBulletCount() const {
+  int GetBulletCount() {
     return config_.ammo_enabled ? ammo_ : -1;
   }
 
@@ -188,6 +188,11 @@ public:
         NextCustomMode();
         return true;
 
+      case EVENTID(BUTTON_MODE_SELECT, EVENT_HELD_MEDIUM, MODE_ON):
+        // Two-button layout: medium hold on Mode reloads.
+        Reload();
+        return true;
+
       case EVENTID(BUTTON_MODE_SELECT, EVENT_FIRST_CLICK_LONG, MODE_ON):
         next_preset();
         return true;
@@ -210,12 +215,12 @@ public:
         return true;
 
       case EVENTID(BUTTON_RELOAD, EVENT_PRESSED, MODE_ON):
-        // If jammed, wait for a deliberate hold to clear the jam.
-        // Otherwise a normal click reloads immediately.
+        // A click reloads only when the blaster is not jammed.
         if (!is_jammed_) Reload();
         return true;
 
       case EVENTID(BUTTON_RELOAD, EVENT_HELD_MEDIUM, MODE_ON):
+        // A deliberate hold clears a jam on the three-button layout.
         ClearJam();
         return true;
     }
