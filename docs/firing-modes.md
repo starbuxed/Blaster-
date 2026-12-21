@@ -16,7 +16,7 @@ Fires once, then blocks another shot until its cooldown expires.
 One trigger press starts a burst of the configured number of shots. Default: 3. Stops early if ammunition runs out or the blaster jams.
 
 ## 6. Overload
-Holding the trigger charges a special overload shot. At full charge, provide a ready indication. Releasing fires the overload effect and starts the overload cooldown. Unlike Charge Shot, Overload requires reaching its full-charge threshold.
+Holding the trigger charges a special overload shot. At full charge, provide a ready indication. Releasing fires the overload effect and starts the overload cooldown. Unlike Charge Shot, Overload requires reaching its full-charge threshold. When the threshold is reached and cooldown is clear, it plays the `full.wav` ready cue; release then fires the overload effect.
 
 ## Shared systems
 - Magazine ammunition counter.
