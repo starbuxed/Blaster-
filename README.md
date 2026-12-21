@@ -5,8 +5,8 @@ Custom blaster-prop development for Proffieboard V2.2, using the upstream Proffi
 ## Included prop drafts
 
 - `props/blaster_custom_common.h` — shared logic and SD-card config loader.
-- `props/blaster_custom_2button.h` — Fire + Mode buttons; clash reloads.
-- `props/blaster_custom_3button.h` — Fire + Mode + dedicated Reload; clash unjams.
+- `props/blaster_custom_2button.h` — Fire + Mode buttons; hold Mode to reload; clash clears jams.
+- `props/blaster_custom_3button.h` — Fire + Mode + dedicated Reload; clash clears jams.
 - `blaster.ini` — settings file intended for the SD-card root.
 
 ## Planned firing modes
@@ -42,7 +42,8 @@ Place `blaster.ini` in the SD-card root. The custom prop reads it with ProffieOS
 - Charge and overload change fictional sound/visual effects only; they do not increase electrical output.
 - Overload currently uses the stock `range.wav` effect slot.
 - Clip detection requires a correctly wired clip-detect input.
-- Two-button clash-as-reload means normal clash behavior is repurposed; double-click Mode clears a jam when jammed.
+- Two-button layout: hold Mode to reload; clash clears a jam.
+- Three-button layout: dedicated Reload button; clash clears a jam.
 
 ## Validation status
 
