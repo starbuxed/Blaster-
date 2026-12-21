@@ -111,6 +111,7 @@ public:
       config_.Sanitize();
       ammo_ = config_.start_full ? config_.magazine_capacity : 0;
       config_loaded_ = true;
+      if (!ModeEnabled(mode_)) NextCustomMode();
       PVLOG_NORMAL << "Custom blaster config loaded; ammo=" << ammo_ << "\n";
     }
 
@@ -124,8 +125,8 @@ public:
       }
     }
 
-    if (burst_remaining_ > 0 && now - burst_next_time_ < 0x80000000UL &&
-        now >= burst_next_time_) {
+    if (burst_remaining_ > 0 &&
+        static_cast<int32_t>(now - burst_next_time_) >= 0) {
       if (FireOne(false, -1)) {
         --burst_remaining_;
         burst_next_time_ = now + config_.burst_interval_ms;
@@ -154,6 +155,8 @@ public:
   }
 
   void ClipOut() override {
+    trigger_held_ = false;
+    burst_remaining_ = 0;
     if (config_.clip_detection_enabled && config_.ammo_enabled) ammo_ = 0;
     SaberBase::DoEffect(EFFECT_CLIP_OUT, 0);
   }
@@ -244,7 +247,6 @@ protected:
       mode_ = static_cast<CustomMode>((static_cast<int>(mode_) + 1) % 6);
       if (ModeEnabled(mode_)) {
         PVLOG_NORMAL << "Blaster mode: " << static_cast<int>(mode_) << "\n";
-        SaberBase::DoEffect(EFFECT_MODE, 0);
         return;
       }
     }
