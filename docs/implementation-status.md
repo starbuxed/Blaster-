@@ -3,15 +3,17 @@
 ## Added first prop implementation draft
 
 - `props/blaster_custom_common.h`: shared firing-mode, ammunition, reload, jam, and SD-card configuration logic.
-- `props/blaster_custom_2button.h`: two-button variant; clash reloads, double-click Mode clears a jam when jammed.
-- `props/blaster_custom_3button.h`: three-button variant; dedicated Reload button and clash-to-unjam behavior.
+- `props/blaster_custom_2button.h`: two-button variant; hold Mode to reload; clash clears a jam.
+- `props/blaster_custom_3button.h`: three-button variant; click Reload to reload, hold Reload to clear a jam, and clash also clears a jam.
 - `blaster.ini`: flat key/value settings file intended for the SD-card root.
 
 ## Target and validation
 
 - Intended hardware: Proffieboard V2.2.
 - Intended firmware API: upstream ProffieOS blaster prop API.
-- Added a GitHub Actions configuration-schema validator for `blaster.ini`.
+- Added a GitHub Actions configuration-schema validator for `blaster.ini`; its first run passed.
+- Corrected the bullet-count override to match the upstream `Blaster` method signature and added the medium-hold reload/unjam events.
+- Overload plays the `full.wav` effect slot once when full charge is reached and the cooldown is clear.
 - **Firmware is not yet compile-verified or hardware-tested.** Do not treat it as a flash-ready release.
 - Charge mode selects a blast sound variation when available.
 - Overload uses the stock `range.wav` effect slot.
