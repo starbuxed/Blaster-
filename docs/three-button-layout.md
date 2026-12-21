@@ -15,6 +15,7 @@
 
 ## Reload button
 - Click: reload magazine.
+- Hold: clear a jam.
 
 ## Clash
 - Clears a jam.
