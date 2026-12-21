@@ -47,4 +47,4 @@ Place `blaster.ini` in the SD-card root. The custom prop reads it with ProffieOS
 
 ## Validation status
 
-**These are first implementation drafts, not compile-verified firmware.** They have been committed to the repository but have not been compiled against your exact ProffieOS installation or tested on a Proffieboard. Compile and bench-test both variants before flashing. See [implementation status](docs/implementation-status.md).
+A GitHub Actions check validates the SD-card configuration schema and numeric ranges. **The firmware itself is not compile-verified.** They have been committed to the repository but have not been compiled against your exact ProffieOS installation or tested on a Proffieboard. Compile and bench-test both variants before flashing. See [implementation status](docs/implementation-status.md).
