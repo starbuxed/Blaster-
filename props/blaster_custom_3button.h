@@ -1,6 +1,6 @@
 // Three-button custom blaster prop.
 // Fire = trigger; Mode = mode/preset; Reload = dedicated reload.
-// Clash retains the stock unjam action.
+// Clash clears a jam.
 
 #ifndef PROPS_BLASTER_CUSTOM_3BUTTON_H
 #define PROPS_BLASTER_CUSTOM_3BUTTON_H
@@ -13,6 +13,11 @@
 class BlasterCustom3Button : public BlasterCustomBase {
 public:
   const char* name() override { return "BlasterCustom3Button"; }
+
+  void Clash(bool stab, float strength) override {
+    // Same jam-clearing behavior as the two-button variant.
+    ClearJam();
+  }
 };
 
 #endif
