@@ -11,7 +11,8 @@
 
 - Intended hardware: Proffieboard V2.2.
 - Intended firmware API: upstream ProffieOS blaster prop API.
-- **Not yet compiled or hardware-tested.** This is a first implementation draft, not a verified flash-ready release.
+- Added a GitHub Actions configuration-schema validator for `blaster.ini`.
+- **Firmware is not yet compile-verified or hardware-tested.** Do not treat it as a flash-ready release.
 - Charge mode selects a blast sound variation when available.
 - Overload uses the stock `range.wav` effect slot.
 - Charge and overload affect fictional sound/effects only, not electrical output.
@@ -32,5 +33,6 @@ Place `blaster.ini` in the SD-card root. The custom prop loads it using ProffieO
 3. Test SD-card loading, missing files, and invalid settings.
 4. Verify ammo-counter display integration.
 5. Verify burst timing, full-auto timing, and jam behavior on hardware.
+6. Run the repository's GitHub Actions configuration validator.
 
 Do not treat this first draft as compile-verified firmware.
