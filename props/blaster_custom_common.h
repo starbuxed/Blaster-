@@ -210,7 +210,13 @@ public:
         return true;
 
       case EVENTID(BUTTON_RELOAD, EVENT_PRESSED, MODE_ON):
-        Reload();
+        // If jammed, wait for a deliberate hold to clear the jam.
+        // Otherwise a normal click reloads immediately.
+        if (!is_jammed_) Reload();
+        return true;
+
+      case EVENTID(BUTTON_RELOAD, EVENT_HELD_MEDIUM, MODE_ON):
+        ClearJam();
         return true;
     }
 
